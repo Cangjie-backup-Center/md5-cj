@@ -1,6 +1,7 @@
 <div align="center">
-<h1>库名</h1>
+<h1>md5-cj</h1>
 </div>
+
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
@@ -12,42 +13,38 @@
 
 ## 介绍
 
-简要的介绍库，包括主要完成什么功能，解决什么问题，符合什么标准，应用到哪些领域，有哪些主要的特点等。
+本库是用仓颉语言实现的MD5哈希函数，支持UTF-8编码。
 
 ### 项目特性
 
-- 特性1
+- 支持字符串输入的MD5哈希计算
 
-- 特性2
+- 支持增量更新，可以分多次输入数据
 
-- 特性3
-
-### 项目计划
-
-介绍开发和维护等关键里程碑
-
-## 项目架构
-
-架构图文说明，包括模块说明、架构层次等详细说明。
+- 支持多种输出格式：十六进制字符串、字节数组、ArrayBuffer
 
 ### 源码目录
 
 ```shell
 .
-├── README.md             #整体介绍
-├── doc                   #文档目录，包括设计文档，API接口文档等
-│   ├── design.md         #设计文档
-│   └── feature_api.md    #特性接口文档
-├── src                   #源码目录
-│   └── Template.cj       #描述关键代码文件的功能
-└── test                  #测试代码目录
-    ├── HLT
-    └── LLT
+├── src
+│   └── md5.cj
+└── test
+    └── md5_test.cj
 ```
 
 ### 接口说明
 
-主要类和函数接口说明，详见 [API](./doc/feature_api.md)
+
+
+主要核心类和方法说明:
+
+- `Md5` - MD5哈希计算的主类
+  - `update(message: String)` - 更新要计算哈希值的消息
+  - `hex()` - 返回十六进制格式的哈希值
+  - `arrayBuffer()` - 返回ArrayBuffer格式的哈希值
+  - `digest()` - 返回字节数组格式的哈希值
+  - `array()` - 返回字节数组格式的哈希值(digest的别名)
 
 
 ## 使用说明
@@ -61,35 +58,17 @@ cpm build
 ```
 
 ### 功能示例
-#### xxx 功能示例
-
 功能示例描述:
 
 示例代码如下：
 
 ```cangjie
-import xxx.*
 main() {
- xxxx
-}
-```
-
-执行结果如下：
-
-```shell
-xxx
-```
-
-#### xxxx 功能示例
-
-功能示例描述:
-
-示例代码如下：
-
-```cangjie
-import xxx.*
-main() {
- xxxx
+    let md5 = Md5(true)
+    md5.update("Hi There")
+    println(md5.hex())
+    println(md5.digest())
+    println(md5.arrayBuffer())
 }
 ```
 
@@ -100,10 +79,14 @@ xxx
 ```
 
 ## 约束与限制
-描述环境限制，版本限制，依赖版本等
+在下述版本验证通过：
+
+```
+Cangjie Version: 0.57.3
+```
 
 ## 开源协议
-[xx License]()
+[MIT License](https://gitcode.com/Cangjie-TPC/md5-cj/blob/develop/LICENSE)
 
 ## 参与贡献
 
