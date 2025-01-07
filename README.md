@@ -105,7 +105,7 @@ main() {
 
 ## 开源协议
 
-[MIT License](LICENSE)
+[MIT License](https://gitcode.com/Cangjie-TPC/md5-cj/blob/develop/LICENSE)
 
 ## 参与贡献
 
